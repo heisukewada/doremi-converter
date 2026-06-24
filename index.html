@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ドレミ変換（黒鍵対応）</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    max-width:900px;
+    margin:20px auto;
+    padding:20px;
+}
+
+textarea{
+    width:100%;
+    height:250px;
+    font-size:20px;
+    box-sizing:border-box;
+}
+
+button{
+    margin:15px 0;
+    padding:10px 20px;
+    font-size:18px;
+}
+
+#output{
+    white-space:pre-wrap;
+    border:1px solid #ccc;
+    background:#f8f8f8;
+    padding:15px;
+    min-height:120px;
+    font-size:20px;
+    line-height:1.8;
+}
+</style>
+
+</head>
+<body>
+
+<h2>ドレミ → キーボード変換（黒鍵対応）</h2>
+
+<p>
+対応表<br>
+ド=A　ド#=W<br>
+レ=S　レ#=E<br>
+ミ=D<br>
+ファ=F　ファ#=T<br>
+ソ=G　ソ#=Y<br>
+ラ=H　ラ#=U<br>
+シ=J<br>
+高いド=K
+</p>
+
+<textarea id="input">ミ レ# ミ レ# ミ シ レ ド ラ</textarea>
+
+<br>
+
+<button onclick="convert()">変換</button>
+
+<h3>変換結果</h3>
+
+<div id="output"></div>
+
+<script>
+
+function convert(){
+
+    let txt = document.getElementById("input").value;
+
+    const table = [
+        ["ド#","W"],
+        ["レ#","E"],
+        ["ファ#","T"],
+        ["ソ#","Y"],
+        ["ラ#","U"],
+
+        ["ド","A"],
+        ["レ","S"],
+        ["ミ","D"],
+        ["ファ","F"],
+        ["ソ","G"],
+        ["ラ","H"],
+        ["シ","J"]
+    ];
+
+    txt = txt.split("\n").map(line=>{
+
+        let result = line;
+
+        table.forEach(([jp,key])=>{
+            result = result.replaceAll(jp, key + " ");
+        });
+
+        return result.trim();
+
+    }).join("\n");
+
+    document.getElementById("output").textContent = txt;
+}
+convert();
+
+</script>
+
+</body>
+</html>
